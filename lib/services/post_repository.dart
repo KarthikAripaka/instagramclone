@@ -1,5 +1,3 @@
-// lib/services/post_repository.dart
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/post_model.dart';
 
@@ -11,28 +9,27 @@ class PostRepository {
   static const int _postsPerPage = 10;
   static const int _maxPages = 5;
 
-  // 15+ unique Unsplash photo IDs for variety
   static const List<String> _photoIds = [
-    '1506905925346-21bda4d32df4', // mountains
-    '1501854140801-50d01698950b', // nature
-    '1518020382113-a7e8fc38eac9', // forest
-    '1470770841072-f978cf4d019e', // lake
-    '1464822759023-fed622ff2c3b', // sunset
-    '1500534314209-a25ddb2bd429', // city
-    '1519985176271-adb1088fa94c', // architecture
-    '1507003211169-0a1dd7228f2d', // portrait
-    '1438761681033-6461ffad8d80', // portrait woman
-    '1494790108377-be9c29b29330', // portrait man
-    '1517841905240-472988babdf9', // street
-    '1476514525535-07fb3b4ae5f1', // beach
-    '1504701954957-2010ec3bcec1', // food
-    '1473093295043-cdd812d0e601', // coffee
-    '1493246507139-91e8fad9978e', // travel
-    '1544005313-94ddf0286df2', // lifestyle
-    '1529665253569-6a2ab3f63bef', // fashion
-    '1522202176988-66273c2fd55f', // people
-    '1488426862026-3ee34a7d66df', // art
-    '1531746020798-e6953c6e8e04', // abstract
+    '1506905925346-21bda4d32df4',
+    '1501854140801-50d01698950b',
+    '1518020382113-a7e8fc38eac9',
+    '1470770841072-f978cf4d019e',
+    '1464822759023-fed622ff2c3b',
+    '1500534314209-a25ddb2bd429',
+    '1519985176271-adb1088fa94c',
+    '1507003211169-0a1dd7228f2d',
+    '1438761681033-6461ffad8d80',
+    '1494790108377-be9c29b29330',
+    '1517841905240-472988babdf9',
+    '1476514525535-07fb3b4ae5f1',
+    '1504701954957-2010ec3bcec1',
+    '1473093295043-cdd812d0e601',
+    '1493246507139-91e8fad9978e',
+    '1544005313-94ddf0286df2',
+    '1529665253569-6a2ab3f63bef',
+    '1522202176988-66273c2fd55f',
+    '1488426862026-3ee34a7d66df',
+    '1531746020798-e6953c6e8e04',
   ];
 
   static const List<String> _avatarIds = [
@@ -92,7 +89,6 @@ class PostRepository {
   ];
 
   Future<List<PostModel>> fetchPage(int page) async {
-    // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 1500));
 
     if (page > _maxPages) return [];
@@ -108,7 +104,6 @@ class PostRepository {
       final captionIndex = globalIndex % _captions.length;
       final locationIndex = globalIndex % _locations.length;
 
-      // Some posts have carousels (2-3 images)
       final isCarousel = (globalIndex % 4 == 0);
       final imageUrls = isCarousel
           ? [

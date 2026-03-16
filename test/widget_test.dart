@@ -13,7 +13,7 @@ import 'package:instagram_feed/main.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const runApp());
+    await tester.pumpWidget(const InstagramApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

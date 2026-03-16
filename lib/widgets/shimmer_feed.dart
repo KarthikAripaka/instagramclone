@@ -1,5 +1,3 @@
-// lib/widgets/shimmer_feed.dart
-
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -28,12 +26,10 @@ class _ShimmerPostCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
-                // Avatar
                 Container(
                   width: 36,
                   height: 36,
@@ -43,7 +39,6 @@ class _ShimmerPostCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                // Username + location
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +63,6 @@ class _ShimmerPostCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Menu icon
                 Container(
                   width: 24,
                   height: 24,
@@ -80,13 +74,11 @@ class _ShimmerPostCard extends StatelessWidget {
               ],
             ),
           ),
-          // Image
           Container(
             width: double.infinity,
             height: 300,
             color: Colors.white,
           ),
-          // Actions row
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
@@ -120,7 +112,6 @@ class _ShimmerPostCard extends StatelessWidget {
               ],
             ),
           ),
-          // Text lines
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(

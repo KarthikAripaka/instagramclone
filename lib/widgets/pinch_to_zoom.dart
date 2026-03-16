@@ -1,5 +1,3 @@
-// lib/widgets/pinch_to_zoom.dart
-
 import 'package:flutter/material.dart';
 
 class PinchToZoomWidget extends StatefulWidget {
@@ -152,12 +150,10 @@ class _ZoomOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Darkening background
         AnimatedContainer(
           duration: const Duration(milliseconds: 100),
           color: Colors.black.withValues(alpha: ((scale - 1) / 4).clamp(0.0, 0.7)),
         ),
-        // Zoomed image
         Positioned(
           left: rect.left,
           top: rect.top,

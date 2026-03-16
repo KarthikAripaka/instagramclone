@@ -1,10 +1,7 @@
-// lib/providers/feed_provider.dart
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/post_model.dart';
 import '../services/post_repository.dart';
 
-// Feed State
 enum FeedStatus { initial, loading, loaded, error, paginating }
 
 class FeedState {
@@ -59,7 +56,6 @@ class FeedState {
       );
 }
 
-// Feed Notifier
 class FeedNotifier extends StateNotifier<FeedState> {
   final PostRepository _repository;
 
@@ -160,7 +156,6 @@ class FeedNotifier extends StateNotifier<FeedState> {
   }
 }
 
-// Providers
 final feedProvider = StateNotifierProvider<FeedNotifier, FeedState>((ref) {
   final repository = ref.watch(postRepositoryProvider);
   return FeedNotifier(repository);
